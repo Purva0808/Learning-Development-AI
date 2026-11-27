@@ -20,3 +20,15 @@ dir out\client10k
 You should see events.parquet and profiles.parquet, plus the two JSON reports.
 
 data\, work\ and out\ are already in .gitignore, so none of this will reach GitHub. If step 4 or 5 shows errors, paste the output here and I'll help sort out the mapping.
+
+
+
+
+Run this from the repo root:
+cd C:\Users\PurvaSharma\Downloads\Data_intake\Data_intake
+Remove-Item "data\10k_data 1.zip"
+Expand-Archive "C:\Users\PurvaSharma\Downloads\10k_data 1.zip" -DestinationPath data
+dir data
+
+Extracting takes a minute or two (about 570 MB). After that, dir data should list 12 folders, including txn_event, customer_profile, session and merchant. Then run discover again:
+python -m intake.cli --device cpu discover data --out work\mapping.yaml --client client10k
