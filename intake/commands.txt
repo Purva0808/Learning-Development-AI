@@ -1,0 +1,22 @@
+2. Set up Python (skip this if you've already done it)
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install polars pyarrow pyyaml numpy psutil
+
+3. Check the setup
+python -m intake.cli --device cpu doctor
+
+4. Draft the mapping
+python -m intake.cli --device cpu discover data --out work\mapping.yaml --client client10k
+Open work\mapping.yaml and check two things:
+- customer_profile should be marked entity_master.
+- merchant is a reference table with no customer ID, so it may need to be disabled or skipped.
+
+5. Run the pipeline
+python -m intake.cli --device cpu pipeline data --mapping work\mapping.yaml --out out\client10k
+
+6. Check the two output files
+dir out\client10k
+You should see events.parquet and profiles.parquet, plus the two JSON reports.
+
+data\, work\ and out\ are already in .gitignore, so none of this will reach GitHub. If step 4 or 5 shows errors, paste the output here and I'll help sort out the mapping.
