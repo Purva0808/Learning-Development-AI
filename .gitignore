@@ -5,4 +5,7 @@
 *.csv
 *.xlsx
 *.parquet
-/data
+data/
+out/
+work/
+*.zip
