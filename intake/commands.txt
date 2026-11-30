@@ -174,3 +174,26 @@ runs\ isn't in your .gitignore yet. Add it so checkpoints don't get committed:
 Add-Content .gitignore "runs/"
 
 If any step fails, paste the command and the full error and I'll sort it out.
+
+
+
+___________________________________
+
+winget install --id Python.Python.3.13 --scope user --accept-package-agreements --accept-source-agreements
+Check it, in a new PowerShell window
+
+py -0
+✅ 3.13 should be listed.
+
+If py -3.13 isn't recognised, call the install directly:
+& "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe" --version
+
+Then create the venv
+
+py -3.13 -m venv $env:USERPROFILE\pq\venv
+Or, if py didn't pick it up:
+& "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe" -m venv $env:USERPROFILE\pq\venv
+Then:
+& "$env:USERPROFILE\pq\venv\Scripts\Activate.ps1"
+python --version
+✅ Prints Python 3.13.17. Then carry on with the torch and pragmatiq install steps
