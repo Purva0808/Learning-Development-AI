@@ -32,3 +32,68 @@ dir data
 
 Extracting takes a minute or two (about 570 MB). After that, dir data should list 12 folders, including txn_event, customer_profile, session and merchant. Then run discover again:
 python -m intake.cli --device cpu discover data --out work\mapping.yaml --client client10k
+
+
+
+
+
+
+
+
+
+Step 1: Install pragmatiq (one time)
+
+Use a separate virtual environment, so it doesn't clash with intake's:
+python -m venv .venv-pq
+.venv-pq\Scripts\Activate.ps1
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -e ".\pragmatiq-main-code[train]"
+pragmatiq info
+✅ info should show device: cpu and no errors.
+
+Step 2: Smoke test on fake data (optional, about 5 minutes)
+
+pragmatiq quickstart --n-users 2000 --max-steps 80 --out runs\quickstart
+✅ It ends with a probe result, which proves the training code works on this machine.
+
+Step 3: Validate your files
+
+pragmatiq validate out
+✅ "ok": true. Warnings are fine to read through; errors must be fixed. Fixes usually go in intake's work\mapping.yaml, followed by re-running intake. Likely errors are a source value outside the four allowed ones, events out of time order, or null timestamps.
+
+Step 4: Small test run (1,000 customers, nano model)
+
+pragmatiq tokenize out --out work\tok-1k --max-users 1000
+pragmatiq pretrain work\tok-1k --name test-1k --model-size nano --show-config
+pragmatiq pretrain work\tok-1k --name test-1k --model-size nano
+✅ In the heartbeat line, loss should go down and mlm_acc should go up. That shows the model is learning from your data.
+- Look at work\tok-1k\shard_manifest.json to see how many customers and tokens there are.
+- Look at work\tok-1k\tokenizer\ to see how each field was classified as a number, category or text. Check that the classifications make sense, for example that amount is treated as a number.
+
+Step 5: Full tokenize
+
+pragmatiq tokenize out --out work\tok-full --n-workers 4
+
+Step 6: Check the plan, then train
+
+pragmatiq pretrain work\tok-full --name client10k-v1 --model-size small --show-config
+pragmatiq pretrain work\tok-full --name client10k-v1 --model-size small
+- --show-config prints the step count. If it's very small (under about 200), make a copy of pragmatiq-main-code\configs\pretrain.yaml, set max_steps to 3–5 times that number, and pass --config <your copy>.
+- If training is stopped, --resume auto picks up from the last checkpoint.
+- Output goes to runs\client10k-v1\ (model, checkpoints, metrics.jsonl).
+
+Step 7: Make customer embeddings
+
+pragmatiq embed work\tok-full --run runs\client10k-v1 --out out\embeddings.parquet
+✅ One row per customer, each with a vector of 192 numbers.
+
+Step 8: Predict an outcome (needs labels)
+
+This needs a label file from the bank, for example out\labels\default_12m.parquet with user_id, eval_ts and label (0/1):
+pragmatiq probe work\tok-full --run runs\client10k-v1 --label out\labels\default_12m.parquet
+✅ Prints ROC-AUC compared with a simple baseline that only counts events. If the model beats the baseline, the embeddings are useful.
+
+Housekeeping
+
+- Add runs/ and .venv-pq/ to .gitignore. out/ and work/ are already ignored, but runs/ isn't, so checkpoints would otherwise get committed.
+- Customers with a profile but no events won't get an embedding, because pragmatiq builds records by walking the events.
