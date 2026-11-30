@@ -197,3 +197,39 @@ Then:
 & "$env:USERPROFILE\pq\venv\Scripts\Activate.ps1"
 python --version
 ✅ Prints Python 3.13.17. Then carry on with the torch and pragmatiq install steps
+
+
+
+
+___________________________________
+
+1. Install uv (one time)
+
+Install it with Python 3.12's pip, which avoids the Python 3.15 problems:
+py -3.12 -m pip install --user uv
+Or use uv's official installer:
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+Check it:
+py -3.12 -m uv --version
+If you used the official installer, open a new terminal and run uv --version instead.
+
+2. Create the venv with Python 3.12
+
+From your project folder:
+py -3.12 -m uv venv venv-pq --python 3.12
+--python 3.12 makes uv use your installed 3.12.
+
+3. Activate it
+
+.\venv-pq\Scripts\Activate.ps1
+python --version
+✅ Should print Python 3.12.x.
+
+4. Install PyTorch and pragmatiq with uv
+
+py -3.12 -m uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+py -3.12 -m uv pip install -e ".\pragmatiq-main-code[train]"
+pragmatiq info
+uv pip install installs into the activated venv. If you installed uv with the official installer, drop the py -3.12 -m prefix and just type uv venv ... and uv pip install ....
+
+One difference from plain venv: uv doesn't put pip inside the venv. Always use uv pip install .... If you also want normal pip available, add --seed when creating it: uv venv venv-pq --python 3.12 --seed.
