@@ -97,3 +97,80 @@ Housekeeping
 
 - Add runs/ and .venv-pq/ to .gitignore. out/ and work/ are already ignored, but runs/ isn't, so checkpoints would otherwise get committed.
 - Customers with a profile but no events won't get an embedding, because pragmatiq builds records by walking the events.
+
+
+
+
+
+___________________________________
+
+
+1. Allow PowerShell to run the activate script (one time, no admin needed)
+
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+Answer Y if asked.
+
+2. Create a Python 3.12 environment in your user folder
+
+py -3.12 -m venv $env:USERPROFILE\pq\venv
+& "$env:USERPROFILE\pq\venv\Scripts\Activate.ps1"
+python --version
+✅ Should print Python 3.12.x, and your prompt should start with (venv).
+
+3. Install PyTorch (CPU version)
+
+python -m pip install --upgrade pip
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+✅ Ends with Successfully installed ... torch-....
+
+4. Install pragmatiq
+
+cd C:\Users\PurvaSharma\Downloads\Data_intake\Data_intake
+pip install -e ".\pragmatiq-main-code[train]"
+pragmatiq info
+✅ info prints versions and device: cpu with no errors.
+
+5. Smoke test on fake data (optional, about 5 minutes)
+
+pragmatiq quickstart --n-users 2000 --max-steps 80 --out runs\quickstart
+✅ Ends with a probe result (an AUC number). This proves the training code works on your machine.
+
+6. Validate your intake files
+
+pragmatiq validate out
+✅ "ok": true. If it lists errors, paste them to me before going further.
+
+7. Small test run on 1,000 customers
+
+pragmatiq tokenize out --out work\tok-1k --max-users 1000
+pragmatiq pretrain work\tok-1k --name test-1k --model-size nano
+✅ The heartbeat lines show loss going down and mlm_acc going up.
+
+8. Full tokenize
+
+pragmatiq tokenize out --out work\tok-full --n-workers 4
+
+9. Check the training plan, then train
+
+pragmatiq pretrain work\tok-full --name client10k-v1 --model-size small --show-config
+pragmatiq pretrain work\tok-full --name client10k-v1 --model-size small
+- If max_steps in the plan is very small (under about 200), tell me and I'll set up a config with more steps.
+- If training is stopped, add --resume auto to the same command to continue.
+
+10. Make customer embeddings
+
+pragmatiq embed work\tok-full --run runs\client10k-v1 --out out\embeddings.parquet
+✅ out\embeddings.parquet has one row per customer.
+
+Every new terminal
+
+Re-activate the environment first:
+& "$env:USERPROFILE\pq\venv\Scripts\Activate.ps1"
+cd C:\Users\PurvaSharma\Downloads\Data_intake\Data_intake
+
+Keep checkpoints out of git
+
+runs\ isn't in your .gitignore yet. Add it so checkpoints don't get committed:
+Add-Content .gitignore "runs/"
+
+If any step fails, paste the command and the full error and I'll sort it out.
