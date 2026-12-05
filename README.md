@@ -163,24 +163,8 @@ downstream_cut.py --schema prints the columns it expects before running.
 
 Do not commit parquet files, checkpoints or tokenized folders: company data and large binaries, excluded by .gitignore. Only code, the mapping, the reports and the logs belong here.
 
-8. Open questions and next steps
 
-For the mentor
-
-Is default-within-12-months the assignment itself, or a reference task?
-Is there a defined cut date? 2027-10-01 was chosen here.
-Should the 135 already-delinquent customers be dropped? They were.
-Is a fixed train/test split required, or is cross-validation acceptable?
-Where does the final deliverable go?
-
-Next steps
-
-Ablate the two changes. Rerun with merchant enrichment but 768 steps, to separate data enrichment from training length.
-Declare numeric fields. mapping.yaml has no numeric: lists, so amounts and balances are tokenized as categorical or BPE text rather than percentile buckets — the model cannot compare magnitudes. The intake report's "highest cardinality fields" section shows the treatment per field. Fixing this is the most promising remaining improvement.
-Run pragmatiq probe for the FM-vs-raw-count baseline comparison, which answers whether the foundation model beats simply counting events.
-Repeat cross-validation over several seeds to reduce noise in the results.
-Run the pipeline-validation notebook against tokenized_client10k_cut (LATEST_TIMESTAMP = "2028-12-31").
-9. Files
+8. Files
 Path	What
 work/mapping.yaml	Client mapping — the only client-specific file
 downstream_cut.py	Labels + LR / GBDT / MLP evaluation
