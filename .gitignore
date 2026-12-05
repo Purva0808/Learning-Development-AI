@@ -1,11 +1,27 @@
-﻿__pycache__/
+﻿# Python
+__pycache__/
 *.pyc
 .env
 .venv/
-*.csv
-*.xlsx
-*.parquet
+# Client data — never commit
 data/
 out/
-work/
+output_parquet/
+*.parquet
+*.csv
+*.xlsx
 *.zip
+# Model artifacts
+runs/
+tokenized*/
+*.ckpt
+*.pt
+
+pragmatiq-main-code/
+# Logs
+debug.log
+# Intake working folder — but keep the mapping
+work/*
+!work/mapping.yaml
+# Results: keep the small text evidence, drop the data
+results/*.parquet

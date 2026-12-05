@@ -1,0 +1,976 @@
+{
+  "generated": "2026-12-05T05:53:04+00:00",
+  "rows_in": 29855750,
+  "events_out": 21667798,
+  "customers": 9382,
+  "profiles_out": 10000,
+  "events_per_customer": {
+    "min": 6.0,
+    "p50": 2601.5,
+    "p90": 3539.0,
+    "p99": 4125.0,
+    "max": 4740.0,
+    "mean": 2309.5
+  },
+  "by_source": {
+    "app": 14330588,
+    "transaction": 7337210
+  },
+  "vocabulary_estimate": 103716,
+  "reconciliation": {
+    "customer_snapshot": {
+      "rows_in": 57762,
+      "events": 38653,
+      "dropped": {
+        "timestamp after the run clock": 17330,
+        "unchanged since the previous snapshot": 1779
+      },
+      "unexplained": 0
+    },
+    "interaction_event": {
+      "rows_in": 17413914,
+      "events": 13395111,
+      "dropped": {
+        "timestamp after the run clock": 4018803
+      },
+      "unexplained": 0
+    },
+    "product_event": {
+      "rows_in": 360976,
+      "events": 235046,
+      "dropped": {
+        "timestamp after the run clock": 125930
+      },
+      "unexplained": 0
+    },
+    "product_snapshot": {
+      "rows_in": 285532,
+      "events": 184204,
+      "dropped": {
+        "timestamp after the run clock": 92073,
+        "unchanged since the previous snapshot": 9255
+      },
+      "unexplained": 0
+    },
+    "session": {
+      "rows_in": 847108,
+      "events": 661778,
+      "dropped": {
+        "timestamp after the run clock": 185330
+      },
+      "unexplained": 0
+    },
+    "txn_event": {
+      "rows_in": 10890458,
+      "events": 7153006,
+      "dropped": {
+        "timestamp after the run clock": 3737452
+      },
+      "unexplained": 0
+    },
+    "customer_profile": {
+      "rows_in": 10000,
+      "events": 0,
+      "profile_rows": 10000,
+      "dropped": {},
+      "unexplained": 0
+    }
+  },
+  "resources": {
+    "ram_cap_gb": 3.4,
+    "gpu_cap_gb": 0.0,
+    "peak_rss_gb": 0.0,
+    "partitions": 122,
+    "ranges": 26,
+    "gpu_steps": 0,
+    "cpu_steps": 52,
+    "ranges_over_cap": 0,
+    "gpu_off_for": null,
+    "seconds": 106.0
+  },
+  "fields": [
+    {
+      "key": "amount",
+      "source": "transaction",
+      "events": 7153006,
+      "distinct": 10001,
+      "distinct_capped": true,
+      "treatment": "text, BPE",
+      "advice": "drop - this looks like an identifier, not behaviour"
+    },
+    {
+      "key": "amt_txn",
+      "source": "app",
+      "events": 268714,
+      "distinct": 10001,
+      "distinct_capped": true,
+      "treatment": "text, BPE",
+      "advice": "drop - this looks like an identifier, not behaviour"
+    },
+    {
+      "key": "balance_before",
+      "source": "transaction",
+      "events": 4628448,
+      "distinct": 10001,
+      "distinct_capped": true,
+      "treatment": "text, BPE",
+      "advice": "drop - this looks like an identifier, not behaviour"
+    },
+    {
+      "key": "current_balance",
+      "source": "transaction",
+      "events": 157617,
+      "distinct": 10001,
+      "distinct_capped": true,
+      "treatment": "text, BPE",
+      "advice": "drop - this looks like an identifier, not behaviour"
+    },
+    {
+      "key": "fx_rate",
+      "source": "transaction",
+      "events": 7153006,
+      "distinct": 10001,
+      "distinct_capped": true,
+      "treatment": "text, BPE",
+      "advice": "drop - this looks like an identifier, not behaviour"
+    },
+    {
+      "key": "minimum_due",
+      "source": "transaction",
+      "events": 113081,
+      "distinct": 10001,
+      "distinct_capped": true,
+      "treatment": "text, BPE",
+      "advice": "drop - this looks like an identifier, not behaviour"
+    },
+    {
+      "key": "total_aum",
+      "source": "app",
+      "events": 28049,
+      "distinct": 10001,
+      "distinct_capped": true,
+      "treatment": "text, BPE",
+      "advice": "drop - this looks like an identifier, not behaviour"
+    },
+    {
+      "key": "open_date",
+      "source": "transaction",
+      "events": 28882,
+      "distinct": 6430,
+      "distinct_capped": false,
+      "treatment": "text, BPE",
+      "advice": "consider dropping or bucketing"
+    },
+    {
+      "key": "interest_rate_pct",
+      "source": "transaction",
+      "events": 7928,
+      "distinct": 5535,
+      "distinct_capped": false,
+      "treatment": "text, BPE",
+      "advice": "consider dropping or bucketing"
+    },
+    {
+      "key": "overdue_amount",
+      "source": "transaction",
+      "events": 32579,
+      "distinct": 2799,
+      "distinct_capped": false,
+      "treatment": "text, BPE",
+      "advice": "consider dropping or bucketing"
+    },
+    {
+      "key": "overdue_principal_amt",
+      "source": "transaction",
+      "events": 32579,
+      "distinct": 2745,
+      "distinct_capped": false,
+      "treatment": "text, BPE",
+      "advice": "consider dropping or bucketing"
+    },
+    {
+      "key": "instalment_amount",
+      "source": "transaction",
+      "events": 1961,
+      "distinct": 1947,
+      "distinct_capped": false,
+      "treatment": "text, BPE",
+      "advice": "consider dropping or bucketing"
+    },
+    {
+      "key": "principal_amount",
+      "source": "transaction",
+      "events": 1961,
+      "distinct": 1852,
+      "distinct_capped": false,
+      "treatment": "text, BPE",
+      "advice": "consider dropping or bucketing"
+    },
+    {
+      "key": "sanctioned_amount",
+      "source": "transaction",
+      "events": 1961,
+      "distinct": 1852,
+      "distinct_capped": false,
+      "treatment": "text, BPE",
+      "advice": "consider dropping or bucketing"
+    },
+    {
+      "key": "credit_score_internal",
+      "source": "app",
+      "events": 34582,
+      "distinct": 1751,
+      "distinct_capped": false,
+      "treatment": "text, BPE",
+      "advice": "consider dropping or bucketing"
+    },
+    {
+      "key": "credit_score_bureau_date",
+      "source": "app",
+      "events": 34822,
+      "distinct": 819,
+      "distinct_capped": false,
+      "treatment": "categorical, 819 ids",
+      "advice": ""
+    },
+    {
+      "key": "credit_score_internal_date",
+      "source": "app",
+      "events": 34818,
+      "distinct": 773,
+      "distinct_capped": false,
+      "treatment": "categorical, 773 ids",
+      "advice": ""
+    },
+    {
+      "key": "last_due_date",
+      "source": "transaction",
+      "events": 131465,
+      "distinct": 735,
+      "distinct_capped": false,
+      "treatment": "categorical, 735 ids",
+      "advice": ""
+    },
+    {
+      "key": "session_end",
+      "source": "app",
+      "events": 661778,
+      "distinct": 731,
+      "distinct_capped": false,
+      "treatment": "categorical, 731 ids",
+      "advice": ""
+    },
+    {
+      "key": "event_timestamp",
+      "source": "transaction",
+      "events": 7153006,
+      "distinct": 730,
+      "distinct_capped": false,
+      "treatment": "categorical, 730 ids",
+      "advice": ""
+    },
+    {
+      "key": "posted_timestamp",
+      "source": "transaction",
+      "events": 4628448,
+      "distinct": 730,
+      "distinct_capped": false,
+      "treatment": "categorical, 730 ids",
+      "advice": ""
+    },
+    {
+      "key": "last_statement_date",
+      "source": "transaction",
+      "events": 131465,
+      "distinct": 672,
+      "distinct_capped": false,
+      "treatment": "categorical, 672 ids",
+      "advice": ""
+    },
+    {
+      "key": "close_date",
+      "source": "transaction",
+      "events": 2388,
+      "distinct": 648,
+      "distinct_capped": false,
+      "treatment": "categorical, 648 ids",
+      "advice": ""
+    },
+    {
+      "key": "settlement_timestamp",
+      "source": "transaction",
+      "events": 4628448,
+      "distinct": 524,
+      "distinct_capped": false,
+      "treatment": "categorical, 524 ids",
+      "advice": ""
+    },
+    {
+      "key": "delinquency_start_date",
+      "source": "transaction",
+      "events": 847,
+      "distinct": 523,
+      "distinct_capped": false,
+      "treatment": "categorical, 523 ids",
+      "advice": ""
+    },
+    {
+      "key": "credit_score_bureau",
+      "source": "app",
+      "events": 34137,
+      "distinct": 475,
+      "distinct_capped": false,
+      "treatment": "categorical, 475 ids",
+      "advice": ""
+    },
+    {
+      "key": "approved_amount",
+      "source": "app",
+      "events": 867,
+      "distinct": 303,
+      "distinct_capped": false,
+      "treatment": "categorical, 303 ids",
+      "advice": ""
+    },
+    {
+      "key": "credit_limit",
+      "source": "transaction",
+      "events": 12442,
+      "distinct": 207,
+      "distinct_capped": false,
+      "treatment": "categorical, 207 ids",
+      "advice": ""
+    },
+    {
+      "key": "new_limit",
+      "source": "app",
+      "events": 6475,
+      "distinct": 207,
+      "distinct_capped": false,
+      "treatment": "categorical, 207 ids",
+      "advice": ""
+    },
+    {
+      "key": "days_delinquent",
+      "source": "transaction",
+      "events": 32734,
+      "distinct": 205,
+      "distinct_capped": false,
+      "treatment": "categorical, 205 ids",
+      "advice": ""
+    },
+    {
+      "key": "old_limit",
+      "source": "app",
+      "events": 6475,
+      "distinct": 169,
+      "distinct_capped": false,
+      "treatment": "categorical, 169 ids",
+      "advice": ""
+    },
+    {
+      "key": "event_type",
+      "source": "app",
+      "events": 13395111,
+      "distinct": 30,
+      "distinct_capped": false,
+      "treatment": "categorical, 30 ids",
+      "advice": ""
+    },
+    {
+      "key": "category",
+      "source": "transaction",
+      "events": 7153006,
+      "distinct": 20,
+      "distinct_capped": false,
+      "treatment": "categorical, 20 ids",
+      "advice": ""
+    },
+    {
+      "key": "instalments_missed_count",
+      "source": "transaction",
+      "events": 30852,
+      "distinct": 14,
+      "distinct_capped": false,
+      "treatment": "categorical, 14 ids",
+      "advice": ""
+    },
+    {
+      "key": "transaction_type",
+      "source": "transaction",
+      "events": 7153006,
+      "distinct": 14,
+      "distinct_capped": false,
+      "treatment": "categorical, 14 ids",
+      "advice": ""
+    },
+    {
+      "key": "page_or_screen",
+      "source": "app",
+      "events": 13395111,
+      "distinct": 12,
+      "distinct_capped": false,
+      "treatment": "categorical, 12 ids",
+      "advice": ""
+    },
+    {
+      "key": "decline_category",
+      "source": "transaction",
+      "events": 168882,
+      "distinct": 10,
+      "distinct_capped": false,
+      "treatment": "categorical, 10 ids",
+      "advice": ""
+    },
+    {
+      "key": "event_type",
+      "source": "app",
+      "events": 235046,
+      "distinct": 9,
+      "distinct_capped": false,
+      "treatment": "categorical, 9 ids",
+      "advice": ""
+    },
+    {
+      "key": "journey_name",
+      "source": "app",
+      "events": 13395111,
+      "distinct": 9,
+      "distinct_capped": false,
+      "treatment": "categorical, 9 ids",
+      "advice": ""
+    },
+    {
+      "key": "tenor_days",
+      "source": "transaction",
+      "events": 1961,
+      "distinct": 9,
+      "distinct_capped": false,
+      "treatment": "categorical, 9 ids",
+      "advice": ""
+    },
+    {
+      "key": "age_band",
+      "source": "app",
+      "events": 9695,
+      "distinct": 8,
+      "distinct_capped": false,
+      "treatment": "categorical, 8 ids",
+      "advice": ""
+    },
+    {
+      "key": "merchant_country",
+      "source": "transaction",
+      "events": 4650163,
+      "distinct": 8,
+      "distinct_capped": false,
+      "treatment": "categorical, 8 ids",
+      "advice": ""
+    },
+    {
+      "key": "txn_channel",
+      "source": "transaction",
+      "events": 7153006,
+      "distinct": 7,
+      "distinct_capped": false,
+      "treatment": "categorical, 7 ids",
+      "advice": ""
+    },
+    {
+      "key": "currency",
+      "source": "transaction",
+      "events": 28882,
+      "distinct": 6,
+      "distinct_capped": false,
+      "treatment": "categorical, 6 ids",
+      "advice": ""
+    },
+    {
+      "key": "currency",
+      "source": "transaction",
+      "events": 7153006,
+      "distinct": 6,
+      "distinct_capped": false,
+      "treatment": "categorical, 6 ids",
+      "advice": ""
+    },
+    {
+      "key": "customer_country_code",
+      "source": "transaction",
+      "events": 7153006,
+      "distinct": 6,
+      "distinct_capped": false,
+      "treatment": "categorical, 6 ids",
+      "advice": ""
+    },
+    {
+      "key": "error_code",
+      "source": "app",
+      "events": 161062,
+      "distinct": 6,
+      "distinct_capped": false,
+      "treatment": "categorical, 6 ids",
+      "advice": ""
+    },
+    {
+      "key": "pos_entry_mode",
+      "source": "transaction",
+      "events": 1761612,
+      "distinct": 6,
+      "distinct_capped": false,
+      "treatment": "categorical, 6 ids",
+      "advice": ""
+    },
+    {
+      "key": "product_in_context",
+      "source": "app",
+      "events": 8828710,
+      "distinct": 6,
+      "distinct_capped": false,
+      "treatment": "categorical, 6 ids",
+      "advice": ""
+    },
+    {
+      "key": "product_status",
+      "source": "transaction",
+      "events": 34521,
+      "distinct": 6,
+      "distinct_capped": false,
+      "treatment": "categorical, 6 ids",
+      "advice": ""
+    },
+    {
+      "key": "product_type",
+      "source": "transaction",
+      "events": 28882,
+      "distinct": 6,
+      "distinct_capped": false,
+      "treatment": "categorical, 6 ids",
+      "advice": ""
+    },
+    {
+      "key": "stage_name",
+      "source": "app",
+      "events": 12937,
+      "distinct": 6,
+      "distinct_capped": false,
+      "treatment": "categorical, 6 ids",
+      "advice": ""
+    },
+    {
+      "key": "app_version",
+      "source": "app",
+      "events": 434701,
+      "distinct": 5,
+      "distinct_capped": false,
+      "treatment": "categorical, 5 ids",
+      "advice": ""
+    },
+    {
+      "key": "browser",
+      "source": "app",
+      "events": 194685,
+      "distinct": 5,
+      "distinct_capped": false,
+      "treatment": "categorical, 5 ids",
+      "advice": ""
+    },
+    {
+      "key": "login_failure_reason",
+      "source": "app",
+      "events": 30233,
+      "distinct": 5,
+      "distinct_capped": false,
+      "treatment": "categorical, 5 ids",
+      "advice": ""
+    },
+    {
+      "key": "os",
+      "source": "app",
+      "events": 629386,
+      "distinct": 5,
+      "distinct_capped": false,
+      "treatment": "categorical, 5 ids",
+      "advice": ""
+    },
+    {
+      "key": "product_code",
+      "source": "app",
+      "events": 12937,
+      "distinct": 5,
+      "distinct_capped": false,
+      "treatment": "categorical, 5 ids",
+      "advice": ""
+    },
+    {
+      "key": "product_tier",
+      "source": "transaction",
+      "events": 28882,
+      "distinct": 5,
+      "distinct_capped": false,
+      "treatment": "categorical, 5 ids",
+      "advice": ""
+    },
+    {
+      "key": "risk_profile_code",
+      "source": "app",
+      "events": 5251,
+      "distinct": 5,
+      "distinct_capped": false,
+      "treatment": "categorical, 5 ids",
+      "advice": ""
+    },
+    {
+      "key": "session_channel",
+      "source": "app",
+      "events": 661778,
+      "distinct": 5,
+      "distinct_capped": false,
+      "treatment": "categorical, 5 ids",
+      "advice": ""
+    },
+    {
+      "key": "wealth_band",
+      "source": "app",
+      "events": 9857,
+      "distinct": 5,
+      "distinct_capped": false,
+      "treatment": "categorical, 5 ids",
+      "advice": ""
+    },
+    {
+      "key": "application_channel",
+      "source": "app",
+      "events": 12937,
+      "distinct": 4,
+      "distinct_capped": false,
+      "treatment": "categorical, 4 ids",
+      "advice": ""
+    },
+    {
+      "key": "card_network",
+      "source": "transaction",
+      "events": 13529,
+      "distinct": 4,
+      "distinct_capped": false,
+      "treatment": "categorical, 4 ids",
+      "advice": ""
+    },
+    {
+      "key": "counterparty_type",
+      "source": "transaction",
+      "events": 7153006,
+      "distinct": 4,
+      "distinct_capped": false,
+      "treatment": "categorical, 4 ids",
+      "advice": ""
+    },
+    {
+      "key": "credit_score_internal_version",
+      "source": "app",
+      "events": 7972,
+      "distinct": 4,
+      "distinct_capped": false,
+      "treatment": "categorical, 4 ids",
+      "advice": ""
+    },
+    {
+      "key": "device_type",
+      "source": "app",
+      "events": 629386,
+      "distinct": 4,
+      "distinct_capped": false,
+      "treatment": "categorical, 4 ids",
+      "advice": ""
+    },
+    {
+      "key": "initiated_by",
+      "source": "app",
+      "events": 235046,
+      "distinct": 4,
+      "distinct_capped": false,
+      "treatment": "categorical, 4 ids",
+      "advice": ""
+    },
+    {
+      "key": "last_payment_status",
+      "source": "transaction",
+      "events": 45396,
+      "distinct": 4,
+      "distinct_capped": false,
+      "treatment": "categorical, 4 ids",
+      "advice": ""
+    },
+    {
+      "key": "login_method",
+      "source": "app",
+      "events": 661778,
+      "distinct": 4,
+      "distinct_capped": false,
+      "treatment": "categorical, 4 ids",
+      "advice": ""
+    },
+    {
+      "key": "record_type",
+      "source": "transaction",
+      "events": 7153006,
+      "distinct": 4,
+      "distinct_capped": false,
+      "treatment": "categorical, 4 ids",
+      "advice": ""
+    },
+    {
+      "key": "threeds_outcome",
+      "source": "transaction",
+      "events": 312797,
+      "distinct": 4,
+      "distinct_capped": false,
+      "treatment": "categorical, 4 ids",
+      "advice": ""
+    },
+    {
+      "key": "credit_bureau_source",
+      "source": "app",
+      "events": 7972,
+      "distinct": 3,
+      "distinct_capped": false,
+      "treatment": "categorical, 3 ids",
+      "advice": ""
+    },
+    {
+      "key": "cvv_result",
+      "source": "transaction",
+      "events": 595211,
+      "distinct": 3,
+      "distinct_capped": false,
+      "treatment": "categorical, 3 ids",
+      "advice": ""
+    },
+    {
+      "key": "final_outcome",
+      "source": "app",
+      "events": 3837,
+      "distinct": 3,
+      "distinct_capped": false,
+      "treatment": "categorical, 3 ids",
+      "advice": ""
+    },
+    {
+      "key": "initiator_type",
+      "source": "transaction",
+      "events": 4628448,
+      "distinct": 3,
+      "distinct_capped": false,
+      "treatment": "categorical, 3 ids",
+      "advice": ""
+    },
+    {
+      "key": "instalment_frequency",
+      "source": "transaction",
+      "events": 1961,
+      "distinct": 3,
+      "distinct_capped": false,
+      "treatment": "categorical, 3 ids",
+      "advice": ""
+    },
+    {
+      "key": "login_status",
+      "source": "app",
+      "events": 661778,
+      "distinct": 3,
+      "distinct_capped": false,
+      "treatment": "categorical, 3 ids",
+      "advice": ""
+    },
+    {
+      "key": "debit_credit_indicator",
+      "source": "transaction",
+      "events": 7153006,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "decision",
+      "source": "transaction",
+      "events": 2524558,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "dpd_reset_flag",
+      "source": "app",
+      "events": 114,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "has_checking",
+      "source": "app",
+      "events": 9755,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "has_consumer_loan",
+      "source": "app",
+      "events": 10470,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "has_credit",
+      "source": "app",
+      "events": 10189,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "has_debit",
+      "source": "app",
+      "events": 10845,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "has_mortgage",
+      "source": "app",
+      "events": 9408,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "has_wallet",
+      "source": "app",
+      "events": 10273,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "is_customer_caused",
+      "source": "transaction",
+      "events": 168882,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "is_fraud_flagged",
+      "source": "transaction",
+      "events": 7153006,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "is_recurring",
+      "source": "transaction",
+      "events": 7153006,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "is_trusted_flag",
+      "source": "app",
+      "events": 661778,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "journey_completed_flag",
+      "source": "app",
+      "events": 847467,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "payment_funding_product",
+      "source": "transaction",
+      "events": 276603,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "pin_verified_flag",
+      "source": "transaction",
+      "events": 1252274,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "posting_status",
+      "source": "transaction",
+      "events": 4628448,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "premature_withdrawal_flag",
+      "source": "transaction",
+      "events": 29114,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "threeds_flag",
+      "source": "transaction",
+      "events": 595211,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    },
+    {
+      "key": "y_n_eligible_mortgage",
+      "source": "app",
+      "events": 10026,
+      "distinct": 2,
+      "distinct_capped": false,
+      "treatment": "categorical, 2 ids",
+      "advice": ""
+    }
+  ],
+  "warnings": [
+    "amount has over 10,000 distinct values - drop - this looks like an identifier, not behaviour",
+    "amt_txn has over 10,000 distinct values - drop - this looks like an identifier, not behaviour",
+    "balance_before has over 10,000 distinct values - drop - this looks like an identifier, not behaviour",
+    "current_balance has over 10,000 distinct values - drop - this looks like an identifier, not behaviour",
+    "fx_rate has over 10,000 distinct values - drop - this looks like an identifier, not behaviour",
+    "minimum_due has over 10,000 distinct values - drop - this looks like an identifier, not behaviour",
+    "total_aum has over 10,000 distinct values - drop - this looks like an identifier, not behaviour",
+    "55 fields appear on under 1% of events"
+  ]
+}

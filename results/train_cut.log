@@ -1,0 +1,83 @@
+INFO: Using bfloat16 Automatic Mixed Precision (AMP)
+Using bfloat16 Automatic Mixed Precision (AMP)
+step 1/1250  loss 9.1650  mlm_acc 0.000  87,283 tok/s  eta 61.1m
+step 20/1250  loss 8.9418  mlm_acc 0.019  232,682 tok/s  eta 19.2m
+step 40/1250  loss 8.1828  mlm_acc 0.090  243,500 tok/s  eta 17.0m
+step 60/1250  loss 6.6677  mlm_acc 0.114  247,821 tok/s  eta 16.1m
+step 80/1250  loss 5.5540  mlm_acc 0.133  249,660 tok/s  eta 15.5m
+step 100/1250  loss 5.3262  mlm_acc 0.210  250,832 tok/s  eta 15.0m
+step 120/1250  loss 4.7323  mlm_acc 0.363  252,038 tok/s  eta 14.7m
+step 140/1250  loss 4.2557  mlm_acc 0.462  252,739 tok/s  eta 14.3m
+step 160/1250  loss 3.7989  mlm_acc 0.525  253,037 tok/s  eta 14.0m
+step 180/1250  loss 3.3692  mlm_acc 0.562  253,354 tok/s  eta 13.7m
+step 200/1250  loss 3.0837  mlm_acc 0.588  254,435 tok/s  eta 14.0m
+step 220/1250  loss 2.8344  mlm_acc 0.619  259,213 tok/s  eta 14.2m
+step 240/1250  loss 2.9371  mlm_acc 0.583  262,893 tok/s  eta 14.2m
+step 260/1250  loss 2.5777  mlm_acc 0.649  265,919 tok/s  eta 14.2m
+step 280/1250  loss 2.7203  mlm_acc 0.600  268,353 tok/s  eta 14.2m
+step 300/1250  loss 2.5311  mlm_acc 0.643  270,478 tok/s  eta 14.1m
+step 320/1250  loss 2.3555  mlm_acc 0.688  272,021 tok/s  eta 14.0m
+step 340/1250  loss 2.3106  mlm_acc 0.699  273,427 tok/s  eta 13.8m
+step 360/1250  loss 2.3806  mlm_acc 0.683  274,851 tok/s  eta 13.7m
+step 380/1250  loss 2.3985  mlm_acc 0.673  276,121 tok/s  eta 13.5m
+step 400/1250  loss 2.4501  mlm_acc 0.651  277,101 tok/s  eta 13.3m
+step 420/1250  loss 2.2701  mlm_acc 0.698  278,072 tok/s  eta 13.1m
+step 440/1250  loss 2.2153  mlm_acc 0.703  278,947 tok/s  eta 12.8m
+step 460/1250  loss 2.2711  mlm_acc 0.698  279,653 tok/s  eta 12.6m
+step 480/1250  loss 2.2703  mlm_acc 0.687  280,318 tok/s  eta 12.3m
+step 500/1250  loss 2.1200  mlm_acc 0.735  280,902 tok/s  eta 12.1m
+step 520/1250  loss 2.1804  mlm_acc 0.711  281,471 tok/s  eta 11.8m
+step 540/1250  loss 2.0913  mlm_acc 0.728  281,991 tok/s  eta 11.5m
+step 560/1250  loss 2.1264  mlm_acc 0.727  282,475 tok/s  eta 11.2m
+step 580/1250  loss 2.2261  mlm_acc 0.708  282,987 tok/s  eta 11.0m
+step 600/1250  loss 2.0709  mlm_acc 0.744  283,385 tok/s  eta 10.7m
+step 620/1250  loss 2.1357  mlm_acc 0.716  283,782 tok/s  eta 10.4m
+step 640/1250  loss 2.1751  mlm_acc 0.725  284,214 tok/s  eta 10.1m
+step 660/1250  loss 2.0751  mlm_acc 0.749  284,513 tok/s  eta 9.8m
+step 680/1250  loss 2.0773  mlm_acc 0.743  284,839 tok/s  eta 9.5m
+step 700/1250  loss 2.0818  mlm_acc 0.743  285,169 tok/s  eta 9.2m
+step 720/1250  loss 2.1462  mlm_acc 0.721  285,408 tok/s  eta 8.8m
+step 740/1250  loss 2.1300  mlm_acc 0.737  285,332 tok/s  eta 8.5m
+step 760/1250  loss 2.0501  mlm_acc 0.761  284,772 tok/s  eta 8.1m
+step 780/1250  loss 2.0118  mlm_acc 0.765  284,208 tok/s  eta 7.7m
+step 800/1250  loss 2.0626  mlm_acc 0.751  283,687 tok/s  eta 7.3m
+step 820/1250  loss 2.1072  mlm_acc 0.744  283,208 tok/s  eta 7.0m
+step 840/1250  loss 2.0647  mlm_acc 0.754  282,707 tok/s  eta 6.6m
+step 860/1250  loss 2.0603  mlm_acc 0.755  282,259 tok/s  eta 6.3m
+step 880/1250  loss 1.9785  mlm_acc 0.783  281,839 tok/s  eta 5.9m
+step 900/1250  loss 2.0668  mlm_acc 0.764  281,419 tok/s  eta 5.6m
+step 920/1250  loss 1.9720  mlm_acc 0.782  281,348 tok/s  eta 5.2m
+step 940/1250  loss 2.0476  mlm_acc 0.743  281,638 tok/s  eta 4.9m
+step 960/1250  loss 2.0039  mlm_acc 0.776  281,876 tok/s  eta 4.6m
+step 980/1250  loss 2.0732  mlm_acc 0.748  282,159 tok/s  eta 4.3m
+step 1000/1250  loss 1.9600  mlm_acc 0.781  282,387 tok/s  eta 4.0m
+step 1020/1250  loss 1.9228  mlm_acc 0.787  282,620 tok/s  eta 3.7m
+step 1040/1250  loss 1.9880  mlm_acc 0.770  282,848 tok/s  eta 3.4m
+step 1060/1250  loss 2.0693  mlm_acc 0.759  283,078 tok/s  eta 3.1m
+step 1080/1250  loss 1.9115  mlm_acc 0.800  283,291 tok/s  eta 2.7m
+step 1100/1250  loss 1.9242  mlm_acc 0.795  283,531 tok/s  eta 2.4m
+step 1120/1250  loss 1.9756  mlm_acc 0.783  283,736 tok/s  eta 2.1m
+step 1140/1250  loss 2.0108  mlm_acc 0.771  283,948 tok/s  eta 1.8m
+step 1160/1250  loss 1.9430  mlm_acc 0.792  284,154 tok/s  eta 1.5m
+step 1180/1250  loss 1.9018  mlm_acc 0.807  284,301 tok/s  eta 1.1m
+step 1200/1250  loss 1.9401  mlm_acc 0.793  284,452 tok/s  eta 0.8m
+step 1220/1250  loss 1.9892  mlm_acc 0.770  284,637 tok/s  eta 0.5m
+step 1240/1250  loss 2.0175  mlm_acc 0.773  284,802 tok/s  eta 0.2m
+{
+  "run": "run_cut",
+  "run_dir": "runs/run_cut",
+  "steps": 1250,
+  "last_metrics": {
+    "step": 1240,
+    "loss": 2.017520145936446,
+    "grad_norm": 0.22344756261713922,
+    "lr_factor": 0.10019069333782246,
+    "mlm_acc": 0.7728720645973776,
+    "loss_token": 1.8275672953561153,
+    "loss_key": 2.2324279870372155,
+    "loss_event": 2.1025633734252414,
+    "tokens_per_sec": 284801.5803914456,
+    "tokens_per_sec_window": 293893.2290543786,
+    "gpu_mem_gb": 5.895227904
+  }
+}

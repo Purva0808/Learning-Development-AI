@@ -1,0 +1,17 @@
+{
+  "bands": [
+    8,
+    32,
+    128,
+    512,
+    2048,
+    8192,
+    1000000
+  ],
+  "max_events_per_user": 6500,
+  "n_shards": 7,
+  "n_users": 9382,
+  "tokenizer_hash": "085f8e65898946b544e062e737c0b5b263b4a74c127e19b7a06d1e463de10547",
+  "total_events": 21667798,
+  "total_tokens": 207478067
+}
